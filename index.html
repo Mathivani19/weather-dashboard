@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Weather Dashboard Pro - Get real-time weather updates, forecasts, temperature, humidity and wind speed for cities worldwide.">
+
+    <meta name="theme-color" content="#10182f">
+
+    <title>Weather Dashboard Pro | Live Weather</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- JavaScript -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- NAVIGATION BAR -->
+        <header class="navbar">
+
+            <a href="#" class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-cloud-sun"></i>
+                </div>
+
+                <span>Weather<span class="brand-highlight">Pro</span></span>
+            </a>
+
+            <div class="nav-right">
+                <span class="live-indicator">
+                    <span class="live-dot"></span>
+                    LIVE WEATHER
+                </span>
+
+                <button class="icon-button" id="refreshBtn"
+                    aria-label="Refresh weather" title="Refresh weather">
+                    <i class="fa-solid fa-rotate-right"></i>
+                </button>
+            </div>
+
+        </header>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- INTRODUCTION -->
+            <section class="hero-section">
+
+                <div class="hero-text">
+                    <p class="eyebrow">
+                        <i class="fa-solid fa-location-dot"></i>
+                        YOUR WEATHER, YOUR WORLD
+                    </p>
+
+                    <h1>
+                        Discover the weather<br>
+                        <span>around you.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Get accurate, real-time weather updates and
+                        forecasts for any city around the world.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- SEARCH SECTION -->
+            <section class="search-section">
+
+                <form id="searchForm" class="search-form">
+
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+
+                    <input
+                        type="text"
+                        id="cityInput"
+                        placeholder="Search city... e.g. Chennai"
+                        autocomplete="off"
+                        aria-label="Enter city name"
+                        required
+                    >
+
+                    <button type="submit" id="searchBtn">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Search Weather</span>
+                    </button>
+
+                </form>
+
+                <p class="search-hint">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Search for any city worldwide
+                </p>
+
+            </section>
+
+
+            <!-- STATUS MESSAGE -->
+            <div id="statusMessage"
+                class="status-message"
+                role="status"
+                aria-live="polite"
+                hidden>
+            </div>
+
+
+            <!-- WEATHER DASHBOARD -->
+            <section id="weatherDashboard" class="weather-dashboard">
+
+                <!-- CURRENT WEATHER -->
+                <div class="current-weather-card">
+
+                    <div class="weather-card-top">
+
+                        <div>
+                            <p class="card-label">CURRENT WEATHER</p>
+
+                            <h2 id="cityName">Chennai</h2>
+
+                            <p id="countryName" class="country-name">
+                                Tamil Nadu, India
+                            </p>
+                        </div>
+
+                        <div class="weather-date">
+                            <i class="fa-regular fa-calendar"></i>
+                            <span id="currentDate">Today</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="current-weather-main">
+
+                        <div class="temperature-section">
+
+                            <div class="weather-icon-large"
+                                id="weatherIcon">
+                                <i class="fa-solid fa-cloud-sun"></i>
+                            </div>
+
+                            <div class="temperature">
+                                <span id="temperature">--</span>
+                                <span class="degree">°C</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="weather-description">
+
+                            <h3 id="weatherCondition">
+                                Loading weather...
+                            </h3>
+
+                            <p>
+                                Feels like
+                                <strong id="feelsLike">--°C</strong>
+                            </p>
+
+                            <p id="dayDescription">
+                                Live weather information
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="weather-divider"></div>
+
+
+                    <!-- EXTRA WEATHER INFORMATION -->
+                    <div class="weather-details">
+
+                        <div class="detail-item">
+
+                            <div class="detail-icon humidity-icon">
+                                <i class="fa-solid fa-droplet"></i>
+                            </div>
+
+                            <div>
+                                <p>Humidity</p>
+                                <h3 id="humidity">--%</h3>
+                            </div>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <div class="detail-icon wind-icon">
+                                <i class="fa-solid fa-wind"></i>
+                            </div>
+
+                            <div>
+                                <p>Wind Speed</p>
+                                <h3 id="windSpeed">-- km/h</h3>
+                            </div>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <div class="detail-icon pressure-icon">
+                                <i class="fa-solid fa-gauge-high"></i>
+                            </div>
+
+                            <div>
+                                <p>Pressure</p>
+                                <h3 id="pressure">-- hPa</h3>
+                            </div>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <div class="detail-icon visibility-icon">
+                                <i class="fa-solid fa-eye"></i>
+                            </div>
+
+                            <div>
+                                <p>Visibility</p>
+                                <h3 id="visibility">-- km</h3>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SUNRISE AND SUNSET -->
+                <div class="sun-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="card-label">DAYLIGHT</p>
+                            <h2>Sunrise & Sunset</h2>
+                        </div>
+
+                        <i class="fa-solid fa-sun sun-heading-icon"></i>
+                    </div>
+
+                    <div class="sun-details">
+
+                        <div class="sun-item">
+                            <div class="sun-icon sunrise">
+                                <i class="fa-solid fa-sun"></i>
+                            </div>
+
+                            <div>
+                                <p>Sunrise</p>
+                                <h3 id="sunrise">--:--</h3>
+                            </div>
+                        </div>
+
+
+                        <div class="sun-item">
+                            <div class="sun-icon sunset">
+                                <i class="fa-solid fa-moon"></i>
+                            </div>
+
+                            <div>
+                                <p>Sunset</p>
+                                <h3 id="sunset">--:--</h3>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FORECAST -->
+                <section class="forecast-section">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <p class="card-label">PLAN AHEAD</p>
+                            <h2>5-Day Forecast</h2>
+                        </div>
+
+                        <span class="forecast-badge">
+                            <i class="fa-solid fa-calendar-days"></i>
+                            Daily forecast
+                        </span>
+
+                    </div>
+
+                    <div id="forecastContainer" class="forecast-grid">
+
+                        <!-- Forecast cards will be created using JavaScript -->
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- INITIAL EMPTY STATE -->
+            <section id="emptyState" class="empty-state">
+
+                <div class="empty-weather-icon">
+                    <i class="fa-solid fa-cloud-sun-rain"></i>
+                </div>
+
+                <h2>Ready to explore the weather?</h2>
+
+                <p>
+                    Enter a city name above to discover its
+                    current weather and upcoming forecast.
+                </p>
+
+                <div class="popular-cities">
+
+                    <span>Try searching:</span>
+
+                    <button class="city-suggestion" data-city="Chennai">
+                        Chennai
+                    </button>
+
+                    <button class="city-suggestion" data-city="London">
+                        London
+                    </button>
+
+                    <button class="city-suggestion" data-city="Tokyo">
+                        Tokyo
+                    </button>
+
+                    <button class="city-suggestion" data-city="New York">
+                        New York
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <div class="footer-brand">
+                <i class="fa-solid fa-cloud-sun"></i>
+                WeatherPro
+            </div>
+
+            <p>
+                Real-time weather information powered by Open-Meteo API.
+            </p>
+
+            <p class="copyright">
+                © <span id="currentYear">2026</span> WeatherPro.
+                Built with HTML, CSS & JavaScript.
+            </p>
+
+        </footer>
+
+    </div>
+
+</body>
+</html>
